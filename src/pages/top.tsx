@@ -11,14 +11,15 @@ import {
 } from "@/lib/lastfm";
 import EmptyState from "@/components/layout/EmptyState";
 import CoverImage from "@/components/shared/CoverImage";
-import DurationControl from "@/components/duration/DurationControl";
 import {
   DurationPendingProvider,
   useIsDurationPending,
 } from "@/components/duration/DurationPending";
 import MetaTags from "@/components/layout/MetaTags";
-import PageShell, { PageFooterLinks } from "@/components/layout/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import { TopPeriodSkeleton } from "@/components/top/TopPeriodSkeleton";
+import TopFooter, { topNav } from "@/components/top/TopFooter";
+import TopHeader from "@/components/top/TopHeader";
 import { RankRow, SpotlightCard } from "@/components/top/ChartCards";
 import { getArtistChartStats } from "@/lib/listening";
 import { sizedLastfmImage } from "@/lib/lastfm/images";
@@ -113,7 +114,7 @@ function TopsBody({ artists, albums, tracks, period, wow }: TopsPageProps) {
       ) : !hasData ? (
         <EmptyState
           title="no chart data"
-          message="couldn't fetch chart data. might be a temporary last.fm blip or missing config."
+          message="charts are a paid feature now. last.fm's idea, not mine."
         />
       ) : (
         <div className="space-y-10 sm:space-y-12 animate-slide-up">
@@ -286,25 +287,7 @@ export default function TopsPage(props: TopsPageProps) {
         path={periodSharePath("/top", props.period)}
       />
       <DurationPendingProvider period={props.period} pathname="/top">
-        <PageShell
-          nav={[
-            { href: "/", label: "latest tracks", back: true },
-            { href: "/me", label: "the numbers" },
-          ]}
-          header={
-            <>
-              <DurationControl />
-            </>
-          }
-          footer={
-            <PageFooterLinks
-              links={[
-                { href: "/", label: "latest tracks", back: true },
-                { href: "/me", label: "the numbers" },
-              ]}
-            />
-          }
-        >
+        <PageShell nav={topNav} header={<TopHeader />} footer={<TopFooter />}>
           <TopsBody {...props} />
         </PageShell>
       </DurationPendingProvider>

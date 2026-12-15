@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 import EarwormLogo from "@/components/layout/EarwormLogo";
 import BuiltBy from "@/components/layout/BuiltBy";
+import LastfmNotice from "@/components/layout/LastfmNotice";
 import MobileNav, { type NavItem } from "@/components/layout/MobileNav";
 import {
   IconChevronLeft,
@@ -120,6 +121,7 @@ export default function PageShell({
               <DesktopNav items={nav} />
               <MobileNav items={nav} />
             </div>
+            <LastfmNotice />
             {header}
           </header>
 

@@ -4,14 +4,15 @@ import {
   getListeningStats,
   ListeningStats,
 } from "@/lib/lastfm";
-import DurationControl from "@/components/duration/DurationControl";
 import {
   DurationPendingProvider,
   useIsDurationPending,
 } from "@/components/duration/DurationPending";
 import MetaTags from "@/components/layout/MetaTags";
 import EmptyState from "@/components/layout/EmptyState";
-import PageShell, { PageFooterLinks } from "@/components/layout/PageShell";
+import PageShell from "@/components/layout/PageShell";
+import MeFooter, { meNav } from "@/components/me/MeFooter";
+import MeHeader from "@/components/me/MeHeader";
 import { MePeriodSkeleton } from "@/components/me/MePeriodSkeleton";
 import {
   DurationStatsSection,
@@ -78,7 +79,7 @@ function MeBody({ stats }: MePageProps) {
       {!durationPending && !hasAnything ? (
         <EmptyState
           title="no stats yet"
-          message="couldn't pull listening stats from last.fm right now."
+          message="the numbers live behind last.fm's new paywall. rude of them."
         />
       ) : (
         <div className="space-y-10 sm:space-y-12 animate-slide-up">
@@ -119,32 +120,7 @@ export default function MePage({ stats }: MePageProps) {
         path={periodSharePath("/me", period)}
       />
       <DurationPendingProvider period={period} pathname="/me">
-        <PageShell
-          nav={[
-            { href: "/", label: "latest tracks", back: true },
-            { href: "/top", label: "top" },
-          ]}
-          header={
-            <>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-2">
-                the numbers
-              </h2>
-              <p className="text-dark-400 text-sm sm:text-base mb-4">
-                how concentrated the listens are, when they happen, and the
-                lifetime tally
-              </p>
-              <DurationControl />
-            </>
-          }
-          footer={
-            <PageFooterLinks
-              links={[
-                { href: "/", label: "latest tracks", back: true },
-                { href: "/top", label: "top" },
-              ]}
-            />
-          }
-        >
+        <PageShell nav={meNav} header={<MeHeader />} footer={<MeFooter />}>
           <MeBody stats={stats} />
         </PageShell>
       </DurationPendingProvider>

@@ -1,14 +1,9 @@
+import HomeFooter from "@/components/home/HomeFooter";
+import HomeHeader from "@/components/home/HomeHeader";
 import RecentTracksList from "@/components/home/RecentTracksList";
 import EmptyState from "@/components/layout/EmptyState";
-import BuiltBy from "@/components/layout/BuiltBy";
 import PageShell from "@/components/layout/PageShell";
 import PaceSection from "@/components/home/PaceSection";
-import {
-  IconActivity,
-  IconChevronRight,
-  IconRanking,
-  IconRefresh,
-} from "@/components/shared/icons";
 import { getRecentTracks, Track } from "@/lib/lastfm";
 import {
   computeListeningDensity,
@@ -20,9 +15,7 @@ import {
 } from "@/lib/home";
 import { useLiveTracks } from "@/hooks";
 import { GetStaticProps } from "next";
-import Link from "next/link";
 import MetaTags from "@/components/layout/MetaTags";
-import { formatTime } from "@/lib/format";
 
 type HomeProps = {
   tracks: Track[];
@@ -75,98 +68,19 @@ export default function Home({
           { href: "/me", label: "the numbers" },
         ]}
         header={
-          <>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-                latest tracks
-              </h2>
-              <div className="flex items-center gap-2 text-sm text-dark-400 shrink-0">
-                <div
-                  className={`w-2 h-2 rounded-full ${
-                    isRefreshing
-                      ? "bg-pink-500 animate-pulse"
-                      : "bg-green-500"
-                  }`}
-                ></div>
-                <span>live</span>
-                <button
-                  onClick={refreshNow}
-                  disabled={isRefreshing}
-                  className="text-cyan-400 hover:text-cyan-300 transition-colors duration-200 disabled:opacity-50"
-                  title="refresh tracks"
-                >
-                  <IconRefresh
-                    className={`w-4 h-4 ${isRefreshing ? "animate-spin" : ""}`}
-                  />
-                </button>
-              </div>
-            </div>
-            <p className="text-dark-400">
-              what i&apos;ve been listening to lately
-            </p>
-            <div className="text-xs text-dark-500 mt-1" suppressHydrationWarning>
-              last updated: {formatTime(lastUpdated)}
-            </div>
-          </>
+          <HomeHeader
+            isRefreshing={isRefreshing}
+            lastUpdated={lastUpdated}
+            onRefresh={refreshNow}
+          />
         }
-        footer={
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-10 sm:gap-12">
-            <div className="flex flex-col gap-8 sm:gap-10 max-w-lg">
-              <div>
-                <div className="flex items-center gap-2 text-pink-300/80 mb-2">
-                  <IconRanking className="w-4 h-4" />
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-dark-400">
-                    charts
-                  </p>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">
-                  top
-                </h2>
-                <p className="text-dark-300 text-sm sm:text-base mb-4">
-                  artists, albums, and tracks that i have stuck on repeat
-                </p>
-                <Link
-                  href="/top"
-                  className="inline-flex items-center gap-2 text-pink-300 hover:text-pink-200 transition-colors font-semibold group"
-                >
-                  full rankings
-                  <IconChevronRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-              <div>
-                <div className="flex items-center gap-2 text-pink-300/80 mb-2">
-                  <IconActivity className="w-4 h-4" />
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-dark-400">
-                    stats
-                  </p>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">
-                  the numbers
-                </h2>
-                <p className="text-dark-300 text-sm sm:text-base mb-4">
-                  how this week, month, and year has stacked up
-                </p>
-                <Link
-                  href="/me"
-                  className="inline-flex items-center gap-2 text-pink-300 hover:text-pink-200 transition-colors font-semibold group"
-                >
-                  my statistics
-                  <IconChevronRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-
-            <BuiltBy className="sm:justify-end" />
-          </div>
-        }
+        footer={<HomeFooter />}
       >
         <section>
           {tracks.length === 0 ? (
             <EmptyState
               title="no recent tracks"
-              message="couldn't fetch my recent tracks. might be a temporary last.fm issue. try refreshing."
-              actionLabel="try refresh"
-              onAction={refreshNow}
+              message="last.fm would like a subscription before they'll admit what i just played. refreshing will not negotiate."
             />
           ) : (
             <>
